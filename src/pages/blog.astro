@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+
+const posts = await getCollection("posts");
+---
+
+<Layout>
+  <h1>Blog Archive</h1>
+
+  <ul>
+    {posts.map(post => (
+      <li>
+        <a href={`/posts/${post.slug}/`}>{post.data.title}</a>
+        <small> — {post.data.date}</small>
+      </li>
+    ))}
+  </ul>
+
+  <style>
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</Layout>
