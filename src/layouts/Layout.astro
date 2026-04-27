@@ -1,4 +1,7 @@
 ---
+import "../components/Header.astro";
+import "../components/Nav.astro";
+import "../components/Footer.astro";
 import "../styles/global.css";
 ---
 
@@ -14,7 +17,10 @@ import "../styles/global.css";
   </head>
 
   <body>
+    <Header />
+    <Nav />
     <slot />
+    <Footer />
   </body>
 </html>
 
