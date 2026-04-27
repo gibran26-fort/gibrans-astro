@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+const posts = await getCollection("posts");
+
+// Collect all unique tags
+const tags = new Set();
+posts.forEach(post => {
+  post.data.tags?.forEach(tag => tags.add(tag));
+});
+---
+
+<Layout>
+  <h1>All Tags</h1>
+
+  <ul>
+    {[...tags].map(tag => (
+      <li><a href={`/tags/${tag}/`}>{tag}</a></li>
+    ))}
+  </ul>
+</Layout>
